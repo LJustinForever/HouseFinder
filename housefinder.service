@@ -1,0 +1,18 @@
+[Unit]
+Description=HouseFinder — scan Lithuanian NT portals and push new deals to Telegram
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/.local/share/housefinder
+# Default alerts every NEW match. To be pinged about 🔥 below-median deals only,
+# append "deals":  ExecStart=/usr/bin/dotnet .../HouseFinder.dll deals
+ExecStart=/usr/bin/dotnet %h/.local/share/housefinder/HouseFinder.dll
+# Secrets live here (chmod 600). See housefinder.env.example.
+# %h expands to your home directory in a --user unit.
+EnvironmentFile=%h/.config/housefinder/housefinder.env
+SyslogIdentifier=housefinder
+
+# No [Install] section: this service is launched by housefinder.timer,
+# so you enable the *timer*, not the service.

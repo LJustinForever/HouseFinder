@@ -1,0 +1,16 @@
+[Unit]
+Description=Run HouseFinder periodically (default: every 5 hours)
+
+[Timer]
+# First run shortly after you log in...
+OnBootSec=3min
+# ...then every 5 hours after each run.
+#   Want it more/less often? Change 5h (e.g. 1h, 30min, 8h), then:
+#   systemctl --user daemon-reload && systemctl --user restart housefinder.timer
+OnUnitActiveSec=5h
+# If the laptop was asleep/off across a scheduled tick, run once on resume.
+Persistent=true
+Unit=housefinder.service
+
+[Install]
+WantedBy=timers.target

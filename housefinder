@@ -1,0 +1,25 @@
+#!/bin/sh
+# Convenience launcher: loads your Telegram secrets and runs HouseFinder so the
+# on-demand modes can message your chat. Shell-agnostic (works from fish/bash/zsh).
+#
+# Install once:
+#   install -Dm755 housefinder ~/.local/bin/housefinder   # ensure ~/.local/bin is on PATH
+#
+# Use:
+#   housefinder              # alert NEW matches since last run
+#   housefinder deals        # alert NEW below-median deals only
+#   housefinder all          # send ALL current matches now (digest)
+#   housefinder all deals    # send ALL current deals now (digest)
+set -e
+
+ENV_FILE="${HOUSEFINDER_ENV:-$HOME/.config/housefinder/housefinder.env}"
+APP_DIR="${HOUSEFINDER_DIR:-$HOME/.local/share/housefinder}"
+
+if [ -f "$ENV_FILE" ]; then
+    set -a
+    . "$ENV_FILE"
+    set +a
+fi
+
+cd "$APP_DIR"
+exec dotnet "$APP_DIR/HouseFinder.dll" "$@"

@@ -1,0 +1,13 @@
+# Build output
+bin/
+obj/
+*.user
+
+# Runtime data (created next to the binary)
+output/
+state/
+
+# Secrets — never commit real tokens
+housefinder.env
+*.env
+!*.env.example

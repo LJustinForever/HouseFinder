@@ -1,0 +1,20 @@
+[Unit]
+Description=HouseFinder — interactive Telegram bot (commands + scheduled alerts)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/housefinder
+# "bot" = long-running interactive mode. Append "deals" to auto-alert only
+# below-median deals:  ... HouseFinder.dll bot deals
+ExecStart=/usr/bin/dotnet %h/.local/share/housefinder/HouseFinder.dll bot
+EnvironmentFile=%h/.config/housefinder/housefinder.env
+# Change the auto-scan cadence without recompiling (default 5h):
+# Environment=HOUSEFINDER_SCAN_HOURS=2
+Restart=always
+RestartSec=10
+SyslogIdentifier=housefinder-bot
+
+[Install]
+WantedBy=default.target

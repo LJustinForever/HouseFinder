@@ -1,0 +1,14 @@
+services:
+  housefinder:
+    build: .
+    image: housefinder
+    container_name: housefinder
+    restart: unless-stopped
+    # Your secrets: copy housefinder.env.example -> housefinder.env and fill it in.
+    env_file: ./housefinder.env
+    # Persists notified.json / settings.json across restarts & rebuilds.
+    volumes:
+      - housefinder-state:/app/state
+
+volumes:
+  housefinder-state:
